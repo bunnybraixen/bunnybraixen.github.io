@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BunnyBraixen · bunnybraixen</title>
+<title>BunnyBraixen</title>
 <meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream y Khironexx.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +100,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .card:nth-child(1){transform:rotate(-1.4deg)}
 .card:nth-child(2){transform:rotate(.9deg)}
 .card:nth-child(3){transform:rotate(-.7deg)}
+.card:nth-child(4){transform:rotate(1.2deg)}
 .card:hover{transform:translate(-4px,-6px) rotate(0);box-shadow:13px 13px 0 var(--ink)}
 .card:active{transform:translate(4px,4px) rotate(0);box-shadow:3px 3px 0 var(--ink)}
 .card .ico{
@@ -313,10 +314,10 @@ dialog::backdrop{background:rgba(29,18,56,.65)}
 <script>
 /* =====================================================
    CONFIGURACIÓN
-   - Pon tus 12 fotos en la carpeta img/ (c1..c4, k1..k4, b1..b2).
+   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2).
    - La extensión se detecta sola (png, jpg, jpeg, webp).
    ===================================================== */
-const IMG_DIR = 'img/';
+const IMG_DIRS = ['img/'];   // carpeta donde están todas las fotos
 const NAME = 'BunnyBraixen';
 const GH_USER = 'https://github.com/bunnybraixen';
 
@@ -324,7 +325,7 @@ const GH_USER = 'https://github.com/bunnybraixen';
 const UI = {
   es:{
     heroTitle:`¡Hola! Soy ${NAME}`,
-    heroSub:'Soy Ingeniero en Informática y construyo cosas para la web.',
+    heroSub:'Soy ingeniero en informática y construyo cosas para la web.',
     bubble:'¡Toca un proyecto!',
     projectsTitle:'Mis proyectos',
     projectsHint:'Abre uno para ver capturas y detalles.',
@@ -337,7 +338,7 @@ const UI = {
   },
   en:{
     heroTitle:`Hi! I'm ${NAME}`,
-    heroSub:'I study Computer Engineering at DUOC UC and build things for the web.',
+    heroSub:'I\'m a computer engineer and I build things for the web.',
     bubble:'Tap a project!',
     projectsTitle:'My projects',
     projectsHint:'Open one to see screenshots and details.',
@@ -354,6 +355,7 @@ const UI = {
 const ICONS = {
   bunnyhub:`<svg viewBox="0 0 60 60"><ellipse cx="21" cy="17" rx="7" ry="15" fill="#ff6fae" stroke="#1d1238" stroke-width="3"/><ellipse cx="39" cy="17" rx="7" ry="15" fill="#ff6fae" stroke="#1d1238" stroke-width="3"/><ellipse cx="30" cy="39" rx="20" ry="16" fill="#fff" stroke="#1d1238" stroke-width="3"/><circle cx="23" cy="38" r="2.500" fill="#1d1238"/><circle cx="37" cy="38" r="2.500" fill="#1d1238"/><ellipse cx="30" cy="44" rx="3" ry="2" fill="#ff6fae"/></svg>`,
   corestream:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="34" width="10" height="18" fill="#5aa2ff"/><rect x="25" y="20" width="10" height="32" fill="#ffd93d"/><rect x="42" y="8" width="10" height="44" fill="#ff6fae"/></svg>`,
+  chiledle:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="3.5" stroke-linejoin="round"><rect x="6" y="6" width="22" height="22" rx="5" fill="#35d6a0"/><rect x="32" y="6" width="22" height="22" rx="5" fill="#ffd93d"/><rect x="6" y="32" width="22" height="22" rx="5" fill="#d9d4ee"/><rect x="32" y="32" width="22" height="22" rx="5" fill="#35d6a0"/></svg>`,
   khironexx:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="38" height="46" rx="6" fill="#ffd93d"/><rect x="21" y="5" width="18" height="9" rx="3" fill="#fff"/><circle cx="30" cy="27" r="6" fill="#fff"/><path d="M19 46c2-8 20-8 22 0" fill="#fff"/></svg>`
 };
 const GH_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.500 11.500 0 0 0 8.400 22.900c.6.1.8-.3.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>`;
@@ -447,6 +449,49 @@ const PROJECTS = [
     ]
   },
   {
+    id:'chiledle', color:'var(--mint)', imgs:{names:['chiledle1','chiledle2'], count:2},
+    repo:'https://github.com/bunnybraixen/bunnydle',
+    live:'https://bunnybraixen.netlify.app/',
+    title:{es:'Smash Chiledle', en:'Smash Chiledle'},
+    tag:{es:'Proyecto para la comunidad', en:'Community project'},
+    blurb:{
+      es:'Un Wordle con jugadores de Smash Chile, más un Blind Ranking para rankear a ciegas.',
+      en:'A Wordle with Smash Chile players, plus a Blind Ranking mode where you rank without peeking.'
+    },
+    summary:{
+      es:'Un juego web para la comunidad de Smash Chile. Cada día hay un jugador secreto y hay que adivinarlo como en un Wordle. También incluye Blind Ranking: rankeas jugadores sin saber cuál viene después.',
+      en:'A web game for the Smash Chile community. Every day there is a secret player to guess, Wordle-style. It also has Blind Ranking, where you rank players without knowing who comes next.'
+    },
+    problemLabel:{es:'Por qué lo hice', en:'Why I made it'},
+    problem:{
+      es:'Solo por diversión: quería hacer algo entretenido para la comunidad. No resuelve ningún problema, y esa es la gracia.',
+      en:'Just for fun: I wanted to make something enjoyable for the community. It solves no real problem, and that is the point.'
+    },
+    role:{
+      es:'Proyecto personal que diseñé y publiqué para la comunidad.',
+      en:'A personal project I designed and published for the community.'
+    },
+    did:{
+      es:[
+        'Wordle con nombres de jugadores de Smash Chile: los espacios y los números cuentan como una letra más.',
+        'Un jugador nuevo cada día, con timer y botón para compartir el resultado.',
+        'Ranking diario con leaderboard; en caso de empate gana el más rápido.',
+        'Blind Ranking de 5 o 10 jugadores en categorías como más bueno, chistoso o habilidoso.',
+        'Pensado para el celular, con el teclado nativo.'
+      ],
+      en:[
+        'A Wordle built from Smash Chile player names: spaces and numbers count as one more character.',
+        'A new player every day, with a timer and a button to share your result.',
+        'Daily ranking with a leaderboard; ties go to the fastest player.',
+        'Blind Ranking with 5 or 10 players across categories like best, funniest or most skilled.',
+        'Made for phones, using the native keyboard.'
+      ]
+    },
+    tech:[
+      {label:{es:'Proyecto', en:'Project'}, items:['HTML','JSON','Netlify','Netlify Functions','Git','GitHub']}
+    ]
+  },
+  {
     id:'khironexx', color:'var(--lemon)', imgs:{prefix:'k', count:4},
     repo:'https://github.com/bunnybraixen/Khironexx',
     title:{es:'Khironexx', en:'Khironexx'},
@@ -509,10 +554,12 @@ const imgCache = {};
 function resolveImg(base){
   if(!imgCache[base]){
     imgCache[base] = (async()=>{
-      for(const e of EXTS){
-        const url = `${IMG_DIR}${base}.${e}`;
-        const ok = await new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=url;});
-        if(ok) return url;
+      for(const d of IMG_DIRS){
+        for(const e of EXTS){
+          const url = `${d}${base}.${e}`;
+          const ok = await new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=url;});
+          if(ok) return url;
+        }
       }
       return null;
     })();
@@ -562,6 +609,7 @@ function openProject(id){
 }
 
 function bases(){
+  if(cur.imgs.names) return cur.imgs.names;
   return Array.from({length:cur.imgs.count},(_,i)=>`${cur.imgs.prefix}${i+1}`);
 }
 
@@ -608,7 +656,7 @@ async function goTo(i){
   }else{
     stage.classList.add('empty');
     img.removeAttribute('src'); bg.style.backgroundImage='none';
-    $('#missing').textContent = ui('missing').replace('{f}',`${IMG_DIR}${base}.png`);
+    $('#missing').textContent = ui('missing').replace('{f}',`${IMG_DIRS[0]}${base}.png`);
     $('#full').hidden = true;
   }
   const t = $('#thumbs').children[idx];
@@ -620,7 +668,7 @@ function renderInfo(){
   const tabs = names.map((n,i)=>`<button type="button" class="tab" role="tab" id="tab${i}" aria-selected="${i===tab}" aria-controls="pn${i}" data-tab="${i}">${n}</button>`).join('');
   const chips = p.tech.map(g=>`<h4>${tr(g.label)}</h4><div class="chips">${g.items.map(x=>`<span class="chip" style="--c:${p.color}">${x}</span>`).join('')}</div>`).join('');
   const panels = [
-    `<h4>${ui('tabs')[0]}</h4><p>${tr(p.summary)}</p><h4>${ui('problem')}</h4><p>${tr(p.problem)}</p><h4>${ui('role')}</h4><p>${tr(p.role)}</p>`,
+    `<h4>${ui('tabs')[0]}</h4><p>${tr(p.summary)}</p><h4>${p.problemLabel?tr(p.problemLabel):ui('problem')}</h4><p>${tr(p.problem)}</p><h4>${ui('role')}</h4><p>${tr(p.role)}</p>`,
     `<ul>${tr(p.did).map(x=>`<li>${x}</li>`).join('')}</ul>`,
     chips
   ];
