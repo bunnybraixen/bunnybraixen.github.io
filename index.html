@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BunnyBraixen</title>
-<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Chiledle, Khironexx y BunnyBoard.">
+<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Chiledle, Khironexx, FOShopping y BunnyBoard.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +146,8 @@ dialog::backdrop{background:rgba(29,18,56,.65)}
 }
 .x:hover{transform:rotate(90deg)}
 .m-body{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;padding:24px;overflow:auto}
+#dlg.noimg .m-body{grid-template-columns:1fr}
+#dlg.noimg .m-body>div:first-child{display:none}
 
 /* carrusel */
 .stage{
@@ -327,6 +329,7 @@ dialog::backdrop{background:rgba(29,18,56,.65)}
 /* =====================================================
    CONFIGURACIÓN
    - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, bunnyboard1..2).
+   - Un proyecto con imgs.count = 0 abre sin carrusel (por ahora FOShopping).
    - La extensión se detecta sola (png, jpg, jpeg, webp).
    ===================================================== */
 const IMG_DIRS = ['img/'];   // carpeta donde están todas las fotos
@@ -369,6 +372,7 @@ const ICONS = {
   corestream:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="34" width="10" height="18" fill="#5aa2ff"/><rect x="25" y="20" width="10" height="32" fill="#ffd93d"/><rect x="42" y="8" width="10" height="44" fill="#ff6fae"/></svg>`,
   chiledle:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="3.5" stroke-linejoin="round"><rect x="6" y="6" width="22" height="22" rx="5" fill="#35d6a0"/><rect x="32" y="6" width="22" height="22" rx="5" fill="#ffd93d"/><rect x="6" y="32" width="22" height="22" rx="5" fill="#d9d4ee"/><rect x="32" y="32" width="22" height="22" rx="5" fill="#35d6a0"/></svg>`,
   khironexx:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="38" height="46" rx="6" fill="#ffd93d"/><rect x="21" y="5" width="18" height="9" rx="3" fill="#fff"/><circle cx="30" cy="27" r="6" fill="#fff"/><path d="M19 46c2-8 20-8 22 0" fill="#fff"/></svg>`,
+  foshopping:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 24 28 10M38 24 32 10"/><path d="M8 24h44l-5 25a4 4 0 0 1-4 3H17a4 4 0 0 1-4-3z" fill="#35d6a0"/><path d="m22 37 6 6 11-11" stroke="#fff" stroke-width="4.5"/></svg>`,
   bunnyboard:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="48" height="36" rx="6" fill="#fff"/><path d="M20 45l-5 10M40 45l5 10"/><path d="M14 34c5-14 10-14 13-6s7 6 10-2" stroke="#ff6fae"/><path d="M35 33 48 16l6 5-13 16-8 3z" fill="#ffd93d" stroke-width="3.5"/></svg>`
 };
 const GH_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.500 11.500 0 0 0 8.400 22.900c.6.1.8-.3.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>`;
@@ -546,6 +550,52 @@ const PROJECTS = [
     ]
   },
   {
+    id:'foshopping', color:'var(--mint)', imgs:{prefix:'foshopping', count:0},
+    repo:'https://github.com/bunnybraixen/foshopping',
+    title:{es:'FOShopping', en:'FOShopping'},
+    tag:{es:'Proyecto personal', en:'Personal project'},
+    blurb:{
+      es:'Una lista de compras compartida para la casa, que se usa desde el celular dentro del wifi del hogar.',
+      en:'A shared shopping list for the house, used from your phone on the home wifi.'
+    },
+    summary:{
+      es:'Una web para la familia: cada uno pide lo que falta desde su celular, con foto si quiere, y la lista se actualiza al instante en todos los teléfonos. Corre en un servidor de la casa y solo se abre dentro del wifi del hogar.',
+      en:'A web app for the family: everyone adds what\'s missing from their phone, with a photo if they like, and the list updates instantly on every phone. It runs on a home server and only opens on the home wifi.'
+    },
+    problemLabel:{es:'La idea', en:'The idea'},
+    problem:{
+      es:'Que toda la casa tenga una sola lista de compras, sepa quién pidió cada cosa y guarde lo que ya se compró, sin depender de servicios externos.',
+      en:'One shopping list for the whole house that shows who asked for each item and keeps what was already bought, without relying on outside services.'
+    },
+    role:{
+      es:'Proyecto personal en desarrollo: la instalación, la familia, la lista con fotos, el historial y los cambios instantáneos ya están listos; faltan las copias de seguridad.',
+      en:'A personal project in progress: setup, family accounts, the list with photos, history and instant updates are done; backups are next.'
+    },
+    did:{
+      es:[
+        'Asistente inicial para crear la familia y su administrador; cada integrante entra con su nombre y su contraseña.',
+        'Permisos por rol: cualquiera pide y edita pendientes; el administrador marca lo comprado y gestiona a la familia.',
+        'Lista por categorías, con fotos que el celular achica antes de subir y el servidor limpia de ubicación.',
+        'Cambios al instante en todos los celulares con Server-Sent Events.',
+        'Historial de compras por día, con búsqueda y botón para volver a pedir.',
+        'Se instala con Docker Compose y solo escucha en la red de la casa.'
+      ],
+      en:[
+        'A first-run wizard sets up the family and its admin; each member signs in with their name and password.',
+        'Role-based permissions: anyone can add and edit items; the admin marks them bought and manages the family.',
+        'A list by category, with photos the phone shrinks before upload and the server strips of location data.',
+        'Instant updates on every phone with Server-Sent Events.',
+        'Purchase history by day, with search and a button to order again.',
+        'Installs with Docker Compose and only listens on the home network.'
+      ]
+    },
+    tech:[
+      {label:{es:'Frontend', en:'Frontend'}, items:['Vue 3','TypeScript','Vite','Vue Router','Tailwind CSS','Vitest','Playwright']},
+      {label:{es:'Backend', en:'Backend'}, items:['Python','FastAPI','SQLAlchemy','Alembic','Pydantic','Argon2','Server-Sent Events','Pytest']},
+      {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','Git','GitHub']}
+    ]
+  },
+  {
     id:'bunnyboard', color:'var(--lilac)', imgs:{prefix:'bunnyboard', count:2},
     repo:'https://github.com/bunnybraixen/bunnyboard',
     title:{es:'BunnyBoard', en:'BunnyBoard'},
@@ -654,6 +704,7 @@ function openProject(id){
   cur = PROJECTS.find(p=>p.id===id);
   idx = 0; tab = 0;
   dlg.style.setProperty('--c', cur.color);
+  dlg.classList.toggle('noimg', !cur.imgs.count);
   $('#mTitle').textContent = tr(cur.title);
   buildThumbs();
   renderInfo();
@@ -692,6 +743,7 @@ function renderCaption(){
 
 async function goTo(i){
   const total = cur.imgs.count;
+  if(!total) return;
   idx = (i+total)%total;
   const my = ++token;
   const base = bases()[idx];
