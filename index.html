@@ -328,8 +328,8 @@ dialog::backdrop{background:rgba(29,18,56,.65)}
 <script>
 /* =====================================================
    CONFIGURACIÓN
-   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, bunnyboard1..2).
-   - Un proyecto con imgs.count = 0 abre sin carrusel (por ahora FOShopping).
+   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, foshopping1..3, bunnyboard1..2).
+   - Un proyecto con imgs.count = 0 abre sin carrusel.
    - La extensión se detecta sola (png, jpg, jpeg, webp).
    ===================================================== */
 const IMG_DIRS = ['img/'];   // carpeta donde están todas las fotos
@@ -550,7 +550,7 @@ const PROJECTS = [
     ]
   },
   {
-    id:'foshopping', color:'var(--mint)', imgs:{prefix:'foshopping', count:0},
+    id:'foshopping', color:'var(--mint)', imgs:{prefix:'foshopping', count:3},
     repo:'https://github.com/bunnybraixen/foshopping',
     title:{es:'FOShopping', en:'FOShopping'},
     tag:{es:'Proyecto personal', en:'Personal project'},
