@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BunnyBraixen</title>
-<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream y Khironexx.">
+<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Chiledle, Khironexx y BunnyBoard.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,7 @@
   --blue:#5aa2ff;
   --lemon:#ffd93d;
   --mint:#35d6a0;
+  --lilac:#ab8cff;
   --display:'Bagel Fat One','Arial Rounded MT Bold',system-ui,sans-serif;
   --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -101,6 +102,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .card:nth-child(2){transform:rotate(.9deg)}
 .card:nth-child(3){transform:rotate(-.7deg)}
 .card:nth-child(4){transform:rotate(1.2deg)}
+.card:nth-child(5){transform:rotate(-1deg)}
 .card:hover{transform:translate(-4px,-6px) rotate(0);box-shadow:13px 13px 0 var(--ink)}
 .card:active{transform:translate(4px,4px) rotate(0);box-shadow:3px 3px 0 var(--ink)}
 .card .ico{
@@ -314,7 +316,7 @@ dialog::backdrop{background:rgba(29,18,56,.65)}
 <script>
 /* =====================================================
    CONFIGURACIÓN
-   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2).
+   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, bunnyboard1..2).
    - La extensión se detecta sola (png, jpg, jpeg, webp).
    ===================================================== */
 const IMG_DIRS = ['img/'];   // carpeta donde están todas las fotos
@@ -356,7 +358,8 @@ const ICONS = {
   bunnyhub:`<svg viewBox="0 0 60 60"><ellipse cx="21" cy="17" rx="7" ry="15" fill="#ff6fae" stroke="#1d1238" stroke-width="3"/><ellipse cx="39" cy="17" rx="7" ry="15" fill="#ff6fae" stroke="#1d1238" stroke-width="3"/><ellipse cx="30" cy="39" rx="20" ry="16" fill="#fff" stroke="#1d1238" stroke-width="3"/><circle cx="23" cy="38" r="2.500" fill="#1d1238"/><circle cx="37" cy="38" r="2.500" fill="#1d1238"/><ellipse cx="30" cy="44" rx="3" ry="2" fill="#ff6fae"/></svg>`,
   corestream:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="34" width="10" height="18" fill="#5aa2ff"/><rect x="25" y="20" width="10" height="32" fill="#ffd93d"/><rect x="42" y="8" width="10" height="44" fill="#ff6fae"/></svg>`,
   chiledle:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="3.5" stroke-linejoin="round"><rect x="6" y="6" width="22" height="22" rx="5" fill="#35d6a0"/><rect x="32" y="6" width="22" height="22" rx="5" fill="#ffd93d"/><rect x="6" y="32" width="22" height="22" rx="5" fill="#d9d4ee"/><rect x="32" y="32" width="22" height="22" rx="5" fill="#35d6a0"/></svg>`,
-  khironexx:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="38" height="46" rx="6" fill="#ffd93d"/><rect x="21" y="5" width="18" height="9" rx="3" fill="#fff"/><circle cx="30" cy="27" r="6" fill="#fff"/><path d="M19 46c2-8 20-8 22 0" fill="#fff"/></svg>`
+  khironexx:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="38" height="46" rx="6" fill="#ffd93d"/><rect x="21" y="5" width="18" height="9" rx="3" fill="#fff"/><circle cx="30" cy="27" r="6" fill="#fff"/><path d="M19 46c2-8 20-8 22 0" fill="#fff"/></svg>`,
+  bunnyboard:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="48" height="36" rx="6" fill="#fff"/><path d="M20 45l-5 10M40 45l5 10"/><path d="M14 34c5-14 10-14 13-6s7 6 10-2" stroke="#ff6fae"/><path d="M35 33 48 16l6 5-13 16-8 3z" fill="#ffd93d" stroke-width="3.5"/></svg>`
 };
 const GH_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.500 11.500 0 0 0 8.400 22.900c.6.1.8-.3.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>`;
 const LIVE_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>`;
@@ -530,6 +533,49 @@ const PROJECTS = [
     },
     tech:[
       {label:{es:'Tecnologías', en:'Technologies'}, items:['PHP','MariaDB / MySQL','HTML','CSS','JavaScript','MVC ligera','Git','GitHub','cPanel']}
+    ]
+  },
+  {
+    id:'bunnyboard', color:'var(--lilac)', imgs:{prefix:'bunnyboard', count:2},
+    repo:'https://github.com/bunnybraixen/bunnyboard',
+    live:'https://bunnybraixen.github.io/bunnyboard/',
+    title:{es:'BunnyBoard', en:'BunnyBoard'},
+    tag:{es:'Proyecto personal', en:'Personal project'},
+    blurb:{
+      es:'Una pizarra compartida: eliges un nombre y un animal, y dibujas o escribes con los demás.',
+      en:'A shared whiteboard: pick a name and an animal, then draw or write with everyone else.'
+    },
+    summary:{
+      es:'Una pizarra web donde cualquiera puede entrar, dibujar y dejar mensajes. Para pasar solo hay que ponerse un nombre y elegir un animal, sin crear una cuenta.',
+      en:'A web whiteboard where anyone can come in, draw and leave messages. All you need is a name and an animal, with no account to create.'
+    },
+    problemLabel:{es:'La idea', en:'The idea'},
+    problem:{
+      es:'Tener un espacio simple para dibujar en grupo y saber quién hizo cada cosa: al pasar el mouse sobre un trazo o un texto, aparece su autor.',
+      en:'A simple place to draw as a group and know who made what: hover over any stroke or text and its author shows up.'
+    },
+    role:{
+      es:'Proyecto personal, con el mismo estilo de esta página.',
+      en:'A personal project, in the same style as this page.'
+    },
+    did:{
+      es:[
+        'Entrada con nombre y uno de 28 animales.',
+        'Lápiz, texto y goma, con seis colores y tres tamaños.',
+        'Al pasar el mouse sobre algo se ve de quién es; en el celular, al tocarlo.',
+        'Dibujos y cursores de los demás en tiempo real con Firebase.',
+        'Cada persona solo puede mover, editar o borrar lo suyo.'
+      ],
+      en:[
+        'Join with a name and one of 28 animals.',
+        'Pen, text and eraser, with six colors and three sizes.',
+        'Hover over anything to see whose it is; on a phone, tap it.',
+        'Everyone\'s drawings and cursors in real time with Firebase.',
+        'Each person can only move, edit or delete their own things.'
+      ]
+    },
+    tech:[
+      {label:{es:'Proyecto', en:'Project'}, items:['HTML','CSS','JavaScript','SVG','Firebase','Git','GitHub','GitHub Pages']}
     ]
   }
 ];
