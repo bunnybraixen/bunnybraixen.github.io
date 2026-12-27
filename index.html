@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BunnyBraixen</title>
-<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Chiledle, Khironexx, FOShopping y BunnyBoard.">
+<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Chiledle, Khironexx, FOShopping, BunnyBoard y BunnyJobs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,7 +328,7 @@ dialog::backdrop{background:rgba(29,18,56,.65)}
 <script>
 /* =====================================================
    CONFIGURACIÓN
-   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, foshopping1..3, bunnyboard1..2).
+   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, foshopping1..3, bunnyboard1..2, bunnyjobs1..3).
    - Un proyecto con imgs.count = 0 abre sin carrusel.
    - La extensión se detecta sola (png, jpg, jpeg, webp).
    ===================================================== */
@@ -373,7 +373,8 @@ const ICONS = {
   chiledle:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="3.5" stroke-linejoin="round"><rect x="6" y="6" width="22" height="22" rx="5" fill="#35d6a0"/><rect x="32" y="6" width="22" height="22" rx="5" fill="#ffd93d"/><rect x="6" y="32" width="22" height="22" rx="5" fill="#d9d4ee"/><rect x="32" y="32" width="22" height="22" rx="5" fill="#35d6a0"/></svg>`,
   khironexx:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="38" height="46" rx="6" fill="#ffd93d"/><rect x="21" y="5" width="18" height="9" rx="3" fill="#fff"/><circle cx="30" cy="27" r="6" fill="#fff"/><path d="M19 46c2-8 20-8 22 0" fill="#fff"/></svg>`,
   foshopping:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 24 28 10M38 24 32 10"/><path d="M8 24h44l-5 25a4 4 0 0 1-4 3H17a4 4 0 0 1-4-3z" fill="#35d6a0"/><path d="m22 37 6 6 11-11" stroke="#fff" stroke-width="4.5"/></svg>`,
-  bunnyboard:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="48" height="36" rx="6" fill="#fff"/><path d="M20 45l-5 10M40 45l5 10"/><path d="M14 34c5-14 10-14 13-6s7 6 10-2" stroke="#ff6fae"/><path d="M35 33 48 16l6 5-13 16-8 3z" fill="#ffd93d" stroke-width="3.5"/></svg>`
+  bunnyboard:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="48" height="36" rx="6" fill="#fff"/><path d="M20 45l-5 10M40 45l5 10"/><path d="M14 34c5-14 10-14 13-6s7 6 10-2" stroke="#ff6fae"/><path d="M35 33 48 16l6 5-13 16-8 3z" fill="#ffd93d" stroke-width="3.5"/></svg>`,
+  bunnyjobs:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5"/><rect x="6" y="18" width="48" height="33" rx="6" fill="#ab8cff"/><path d="M6 31c14 7 34 7 48 0"/><rect x="25" y="30" width="10" height="9" rx="2.5" fill="#ffd93d"/></svg>`
 };
 const GH_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.500 11.500 0 0 0 8.400 22.900c.6.1.8-.3.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>`;
 const LIVE_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>`;
@@ -635,6 +636,51 @@ const PROJECTS = [
     },
     tech:[
       {label:{es:'Proyecto', en:'Project'}, items:['HTML','CSS','JavaScript','SVG','Firebase','Git','GitHub']}
+    ]
+  },
+  {
+    id:'bunnyjobs', color:'var(--lemon)', imgs:{prefix:'bunnyjobs', count:3},
+    repo:'https://github.com/bunnybraixen/BunnyJobs',
+    title:{es:'BunnyJobs', en:'BunnyJobs'},
+    tag:{es:'Proyecto personal · En proceso', en:'Personal project · In progress'},
+    blurb:{
+      es:'Un buscador de empleos tech que reúne ofertas en un solo formato para filtrarlas fácilmente.',
+      en:'A tech job finder that brings postings into a single format so they are easy to filter.'
+    },
+    summary:{
+      es:'Un agregador de empleos tech en Chile y remotos. Trae las ofertas desde la API pública de Get on Board, las guarda en un mismo formato y permite buscarlas y filtrarlas. Para postular, envía siempre al aviso original.',
+      en:'An aggregator of tech jobs in Chile and remote. It pulls postings from the Get on Board public API, stores them in a single format and lets you search and filter them. To apply, it always sends you to the original posting.'
+    },
+    problem:{
+      es:'Buscar trabajo junior implica revisar muchos avisos en sitios distintos, cada uno con su propio formato. La idea de BunnyJobs es juntarlos y filtrar por lo que importa: seniority, modalidad, tecnología y sueldo.',
+      en:'Looking for a junior job means going through many postings on different sites, each with its own format. The idea behind BunnyJobs is to bring them together and filter by what matters: seniority, work mode, technology and salary.'
+    },
+    role:{
+      es:'Proyecto personal en proceso, que también uso para aprender C# y .NET. La primera versión ya funciona con Get on Board; faltan la demo en línea y más fuentes de empleo.',
+      en:'A personal project in progress, which I also use to learn C# and .NET. The first version already works with Get on Board; the online demo and more job sources are next.'
+    },
+    did:{
+      es:[
+        'Sincroniza las ofertas cada 6 horas, sin duplicarlas, y retira las que ya no están publicadas.',
+        'Filtros por texto, seniority, modalidad, tecnología y sueldo mínimo, que quedan en la URL para compartir la búsqueda.',
+        'Si una fuente falla, se registra el error y las ofertas guardadas no se modifican.',
+        'Limpia el HTML de las descripciones para evitar XSS.',
+        'Español e inglés, modo claro y oscuro, y diseño adaptado al celular.',
+        'En camino: demo en línea y ofertas de Greenhouse, Lever y Ashby.'
+      ],
+      en:[
+        'Syncs postings every 6 hours without duplicates, and removes the ones no longer published.',
+        'Filters by text, seniority, work mode, technology and minimum salary, kept in the URL so a search can be shared.',
+        'If a source fails, the error is logged and the stored postings stay untouched.',
+        'Cleans the HTML in descriptions to prevent XSS.',
+        'Spanish and English, light and dark mode, and a phone-friendly design.',
+        'Coming next: an online demo and postings from Greenhouse, Lever and Ashby.'
+      ]
+    },
+    tech:[
+      {label:{es:'Frontend', en:'Frontend'}, items:['Vue 3','TypeScript','Vite','Vue Router','Vitest']},
+      {label:{es:'Backend', en:'Backend'}, items:['C#','.NET 10','ASP.NET Core','Worker Service','Entity Framework Core','xUnit','Testcontainers']},
+      {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','nginx','Git','GitHub Actions']}
     ]
   }
 ];
