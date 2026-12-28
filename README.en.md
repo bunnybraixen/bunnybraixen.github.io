@@ -6,7 +6,7 @@ My personal portfolio, published with GitHub Pages at **[bunnybraixen.github.io]
 
 ## What's in it
 
-- A home page with cards for my projects: BunnyHub, CoreStream, Smash Chiledle, Khironexx, FOShopping, BunnyBoard and BunnyJobs.
+- A home page with cards for my projects: BunnyHub, CoreStream, Khironexx, BunnyYTList, BunnyJobs, BunnyBoard, Smash Chiledle and FOShopping.
 - Opening a project shows a screenshot carousel and tabs with the overview, what's inside and the tech, with links to the repository and to the live site when there is one.
 - Spanish and English: it remembers the chosen language and, the first time, uses the browser's.
 

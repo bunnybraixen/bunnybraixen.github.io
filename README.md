@@ -6,7 +6,7 @@ Mi portafolio personal, publicado con GitHub Pages en **[bunnybraixen.github.io]
 
 ## Qué tiene
 
-- Una portada con tarjetas de mis proyectos: BunnyHub, CoreStream, Smash Chiledle, Khironexx, FOShopping, BunnyBoard y BunnyJobs.
+- Una portada con tarjetas de mis proyectos: BunnyHub, CoreStream, Khironexx, BunnyYTList, BunnyJobs, BunnyBoard, Smash Chiledle y FOShopping.
 - Al abrir un proyecto se ve un carrusel de capturas y pestañas con el resumen, qué incluye y las tecnologías, con enlaces al repositorio y a la página en vivo cuando la hay.
 - Español e inglés: recuerda el idioma elegido y, la primera vez, usa el del navegador.
 

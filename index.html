@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BunnyBraixen</title>
-<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Chiledle, Khironexx, FOShopping, BunnyBoard y BunnyJobs.">
+<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Khironexx, BunnyYTList, BunnyJobs, BunnyBoard, Chiledle y FOShopping.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,8 +328,9 @@ dialog::backdrop{background:rgba(29,18,56,.65)}
 <script>
 /* =====================================================
    CONFIGURACIÓN
-   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, foshopping1..3, bunnyboard1..2, bunnyjobs1..3).
+   - Todas las fotos van en img/ (c1..c4, k1..k4, b1..b2, chiledle1..2, foshopping1..3, bunnyboard1..2, bunnyjobs1..3, bunnyytlist1..3).
    - Un proyecto con imgs.count = 0 abre sin carrusel.
+   - Un proyecto sin repo no muestra el botón del repositorio (por ejemplo, si es privado).
    - La extensión se detecta sola (png, jpg, jpeg, webp).
    ===================================================== */
 const IMG_DIRS = ['img/'];   // carpeta donde están todas las fotos
@@ -374,6 +375,7 @@ const ICONS = {
   khironexx:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="9" width="38" height="46" rx="6" fill="#ffd93d"/><rect x="21" y="5" width="18" height="9" rx="3" fill="#fff"/><circle cx="30" cy="27" r="6" fill="#fff"/><path d="M19 46c2-8 20-8 22 0" fill="#fff"/></svg>`,
   foshopping:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 24 28 10M38 24 32 10"/><path d="M8 24h44l-5 25a4 4 0 0 1-4 3H17a4 4 0 0 1-4-3z" fill="#35d6a0"/><path d="m22 37 6 6 11-11" stroke="#fff" stroke-width="4.5"/></svg>`,
   bunnyboard:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="48" height="36" rx="6" fill="#fff"/><path d="M20 45l-5 10M40 45l5 10"/><path d="M14 34c5-14 10-14 13-6s7 6 10-2" stroke="#ff6fae"/><path d="M35 33 48 16l6 5-13 16-8 3z" fill="#ffd93d" stroke-width="3.5"/></svg>`,
+  bunnyytlist:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="48" height="44" rx="8" fill="#ff6fae"/><path d="M15 20h30M15 31h13M15 42h13" stroke="#fff"/><path d="M35 28v17l14-8.5z" fill="#ffd93d"/></svg>`,
   bunnyjobs:`<svg viewBox="0 0 60 60" fill="none" stroke="#1d1238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5"/><rect x="6" y="18" width="48" height="33" rx="6" fill="#ab8cff"/><path d="M6 31c14 7 34 7 48 0"/><rect x="25" y="30" width="10" height="9" rx="2.5" fill="#ffd93d"/></svg>`
 };
 const GH_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.500 11.500 0 0 0 8.400 22.900c.6.1.8-.3.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>`;
@@ -467,6 +469,180 @@ const PROJECTS = [
     ]
   },
   {
+    id:'khironexx', color:'var(--lemon)', imgs:{prefix:'k', count:4},
+    repo:'https://github.com/bunnybraixen/Khironexx',
+    title:{es:'Khironexx', en:'Khironexx'},
+    tag:{es:'Práctica profesional', en:'Professional internship'},
+    blurb:{
+      es:'Plataforma de RR.HH. para gestionar practicantes en CyC Consultores.',
+      en:'HR platform to manage interns at CyC Consultores.'
+    },
+    summary:{
+      es:'Plataforma web de gestión de recursos humanos y administración de practicantes, desarrollada para CyC Consultores. Reúne postulantes, practicantes, capacitaciones, documentación y seguimiento en un solo sistema.',
+      en:'A web platform for human resources and internship management, built for CyC Consultores. It brings applicants, interns, training, documents and follow-up into a single system.'
+    },
+    problem:{
+      es:'Gestionar practicantes implica muchas etapas, documentos y responsables. Con procesos separados cuesta mantener la trazabilidad y consultar antecedentes. Khironexx lo ordena en un solo lugar.',
+      en:'Managing interns involves many stages, documents and people. With separate processes it is hard to keep traceability and look up history. Khironexx keeps it all in one place.'
+    },
+    role:{
+      es:'Como desarrollador en mi práctica profesional, mantuve la plataforma existente y le sumé funciones nuevas.',
+      en:'As a developer during my professional internship, I maintained the existing platform and added new features.'
+    },
+    did:{
+      es:[
+        'Botón de acceso a plantillas de seguimiento, para estandarizar la comunicación.',
+        'Bitácora de seguimiento con el historial de actividades de cada practicante.',
+        'Módulo de onboarding independiente para incorporar a nuevos practicantes, integrado al sistema.',
+        'Herramientas para facilitar el seguimiento y agilizar tareas administrativas.',
+        'Revisión de funciones, corrección de errores, atención de requerimientos y pruebas.'
+      ],
+      en:[
+        'A button that opens follow-up templates, to standardize communication.',
+        'A follow-up logbook with each intern\'s activity history.',
+        'A standalone onboarding module to bring in new interns, integrated with the system.',
+        'Tools that make follow-up easier and speed up admin tasks.',
+        'Feature reviews, bug fixes, handling internal requests and testing.'
+      ]
+    },
+    tech:[
+      {label:{es:'Tecnologías', en:'Technologies'}, items:['PHP','MariaDB / MySQL','HTML','CSS','JavaScript','MVC ligera','Git','GitHub','cPanel']}
+    ]
+  },
+  {
+    id:'bunnyytlist', color:'var(--lilac)', imgs:{prefix:'bunnyytlist', count:3},
+    title:{es:'BunnyYTList', en:'BunnyYTList'},
+    tag:{es:'Proyecto personal', en:'Personal project'},
+    blurb:{
+      es:'Todos los videos nuevos de mis suscripciones de YouTube en una lista compacta, para armar una playlist en segundos.',
+      en:'Every new video from my YouTube subscriptions in one compact list, to build a playlist in seconds.'
+    },
+    summary:{
+      es:'Una app web que se instala en el celular. Reúne lo que publicaron mis canales en las últimas 3 semanas, me deja filtrar y marcar varios videos, y crea con ellos una playlist en mi cuenta de YouTube.',
+      en:'A web app that installs on the phone. It gathers what my channels published in the last 3 weeks, lets me filter and select several videos, and creates a playlist with them in my YouTube account.'
+    },
+    problem:{
+      es:'En la app de YouTube del celular las miniaturas son tan grandes que se ven pocos videos a la vez, y se me perdían los de mis canales favoritos. BunnyYTList los muestra en texto compacto: caben unos 10 por pantalla.',
+      en:'In the YouTube phone app the thumbnails are so big that only a few videos fit at once, and I kept missing the ones from my favorite channels. BunnyYTList shows them as compact text: about 10 fit on one screen.'
+    },
+    role:{
+      es:'Proyecto personal, que también uso para aprender C#, .NET y Next.js. Ya está funcionando en mi propio servidor y lo abro desde el celular por una red privada.',
+      en:'A personal project, which I also use to learn C#, .NET and Next.js. It is up and running on my own server, and I open it from my phone over a private network.'
+    },
+    did:{
+      es:[
+        'Lista compacta con filtros por fecha, canal, texto y duración, para ocultar los videos cortos.',
+        'Selección múltiple y creación de la playlist, con el costo en cuota de YouTube a la vista antes de confirmar.',
+        'Si ya existe una playlist con ese nombre, la reemplaza solo cuando la nueva está lista.',
+        'Si un video falla, reintenta solo ese y no duplica los demás.',
+        'Sincroniza en segundo plano y guarda solo lo nuevo, para gastar poca cuota.',
+        'Los permisos de Google se guardan cifrados y nunca llegan al navegador.',
+        'Se instala en el iPhone como una app, con modo claro y oscuro.'
+      ],
+      en:[
+        'A compact list with filters by date, channel, text and duration, to hide short videos.',
+        'Multiple selection and playlist creation, showing the YouTube quota cost before confirming.',
+        'If a playlist with that name already exists, it is replaced only once the new one is ready.',
+        'If a video fails, only that one is retried, without duplicating the rest.',
+        'Syncs in the background and stores only what is new, to spend little quota.',
+        'Google permissions are stored encrypted and never reach the browser.',
+        'Installs on an iPhone like an app, with light and dark mode.'
+      ]
+    },
+    tech:[
+      {label:{es:'Frontend', en:'Frontend'}, items:['Next.js','React','TypeScript','Tailwind CSS','PWA']},
+      {label:{es:'Backend', en:'Backend'}, items:['C#','.NET 10','ASP.NET Core','Entity Framework Core','YouTube Data API','OAuth 2.0','xUnit']},
+      {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','Ubuntu Server','Tailscale','Git','GitHub']}
+    ]
+  },
+  {
+    id:'bunnyjobs', color:'var(--lemon)', imgs:{prefix:'bunnyjobs', count:3},
+    repo:'https://github.com/bunnybraixen/BunnyJobs',
+    title:{es:'BunnyJobs', en:'BunnyJobs'},
+    tag:{es:'Proyecto personal · En proceso', en:'Personal project · In progress'},
+    blurb:{
+      es:'Un buscador de empleos tech que reúne ofertas en un solo formato para filtrarlas fácilmente.',
+      en:'A tech job finder that brings postings into a single format so they are easy to filter.'
+    },
+    summary:{
+      es:'Un agregador de empleos tech en Chile y remotos. Trae las ofertas desde la API pública de Get on Board, las guarda en un mismo formato y permite buscarlas y filtrarlas. Para postular, envía siempre al aviso original.',
+      en:'An aggregator of tech jobs in Chile and remote. It pulls postings from the Get on Board public API, stores them in a single format and lets you search and filter them. To apply, it always sends you to the original posting.'
+    },
+    problem:{
+      es:'Buscar trabajo junior implica revisar muchos avisos en sitios distintos, cada uno con su propio formato. La idea de BunnyJobs es juntarlos y filtrar por lo que importa: seniority, modalidad, tecnología y sueldo.',
+      en:'Looking for a junior job means going through many postings on different sites, each with its own format. The idea behind BunnyJobs is to bring them together and filter by what matters: seniority, work mode, technology and salary.'
+    },
+    role:{
+      es:'Proyecto personal en proceso, que también uso para aprender C# y .NET. La primera versión ya funciona con Get on Board; faltan la demo en línea y más fuentes de empleo.',
+      en:'A personal project in progress, which I also use to learn C# and .NET. The first version already works with Get on Board; the online demo and more job sources are next.'
+    },
+    did:{
+      es:[
+        'Sincroniza las ofertas cada 6 horas, sin duplicarlas, y retira las que ya no están publicadas.',
+        'Filtros por texto, seniority, modalidad, tecnología y sueldo mínimo, que quedan en la URL para compartir la búsqueda.',
+        'Si una fuente falla, se registra el error y las ofertas guardadas no se modifican.',
+        'Limpia el HTML de las descripciones para evitar XSS.',
+        'Español e inglés, modo claro y oscuro, y diseño adaptado al celular.',
+        'En camino: demo en línea y ofertas de Greenhouse, Lever y Ashby.'
+      ],
+      en:[
+        'Syncs postings every 6 hours without duplicates, and removes the ones no longer published.',
+        'Filters by text, seniority, work mode, technology and minimum salary, kept in the URL so a search can be shared.',
+        'If a source fails, the error is logged and the stored postings stay untouched.',
+        'Cleans the HTML in descriptions to prevent XSS.',
+        'Spanish and English, light and dark mode, and a phone-friendly design.',
+        'Coming next: an online demo and postings from Greenhouse, Lever and Ashby.'
+      ]
+    },
+    tech:[
+      {label:{es:'Frontend', en:'Frontend'}, items:['Vue 3','TypeScript','Vite','Vue Router','Vitest']},
+      {label:{es:'Backend', en:'Backend'}, items:['C#','.NET 10','ASP.NET Core','Worker Service','Entity Framework Core','xUnit','Testcontainers']},
+      {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','nginx','Git','GitHub Actions']}
+    ]
+  },
+  {
+    id:'bunnyboard', color:'var(--lilac)', imgs:{prefix:'bunnyboard', count:2},
+    repo:'https://github.com/bunnybraixen/bunnyboard',
+    title:{es:'BunnyBoard', en:'BunnyBoard'},
+    tag:{es:'Proyecto personal', en:'Personal project'},
+    blurb:{
+      es:'Una pizarra compartida: eliges un nombre y un animal, y dibujas o escribes con los demás.',
+      en:'A shared whiteboard: pick a name and an animal, then draw or write with everyone else.'
+    },
+    summary:{
+      es:'Una pizarra web donde cualquiera puede entrar, dibujar y dejar mensajes. Para pasar solo hay que ponerse un nombre y elegir un animal, sin crear una cuenta.',
+      en:'A web whiteboard where anyone can come in, draw and leave messages. All you need is a name and an animal, with no account to create.'
+    },
+    problemLabel:{es:'La idea', en:'The idea'},
+    problem:{
+      es:'Tener un espacio simple para dibujar en grupo y saber quién hizo cada cosa: al pasar el mouse sobre un trazo o un texto, aparece su autor.',
+      en:'A simple place to draw as a group and know who made what: hover over any stroke or text and its author shows up.'
+    },
+    role:{
+      es:'Proyecto personal, con el mismo estilo de esta página.',
+      en:'A personal project, in the same style as this page.'
+    },
+    did:{
+      es:[
+        'Entrada con nombre y uno de 28 animales.',
+        'Lápiz, texto y goma, con seis colores y tres tamaños.',
+        'Al pasar el mouse sobre algo se ve de quién es; en el celular, al tocarlo.',
+        'Dibujos y cursores de los demás en tiempo real con Firebase.',
+        'Cada persona solo puede mover, editar o borrar lo suyo.'
+      ],
+      en:[
+        'Join with a name and one of 28 animals.',
+        'Pen, text and eraser, with six colors and three sizes.',
+        'Hover over anything to see whose it is; on a phone, tap it.',
+        'Everyone\'s drawings and cursors in real time with Firebase.',
+        'Each person can only move, edit or delete their own things.'
+      ]
+    },
+    tech:[
+      {label:{es:'Proyecto', en:'Project'}, items:['HTML','CSS','JavaScript','SVG','Firebase','Git','GitHub']}
+    ]
+  },
+  {
     id:'chiledle', color:'var(--mint)', imgs:{names:['chiledle1','chiledle2'], count:2},
     repo:'https://github.com/bunnybraixen/bunnydle',
     live:'https://bunnybraixen.netlify.app/',
@@ -507,47 +683,6 @@ const PROJECTS = [
     },
     tech:[
       {label:{es:'Proyecto', en:'Project'}, items:['HTML','JSON','Netlify','Netlify Functions','Git','GitHub']}
-    ]
-  },
-  {
-    id:'khironexx', color:'var(--lemon)', imgs:{prefix:'k', count:4},
-    repo:'https://github.com/bunnybraixen/Khironexx',
-    title:{es:'Khironexx', en:'Khironexx'},
-    tag:{es:'Práctica profesional', en:'Professional internship'},
-    blurb:{
-      es:'Plataforma de RR.HH. para gestionar practicantes en CyC Consultores.',
-      en:'HR platform to manage interns at CyC Consultores.'
-    },
-    summary:{
-      es:'Plataforma web de gestión de recursos humanos y administración de practicantes, desarrollada para CyC Consultores. Reúne postulantes, practicantes, capacitaciones, documentación y seguimiento en un solo sistema.',
-      en:'A web platform for human resources and internship management, built for CyC Consultores. It brings applicants, interns, training, documents and follow-up into a single system.'
-    },
-    problem:{
-      es:'Gestionar practicantes implica muchas etapas, documentos y responsables. Con procesos separados cuesta mantener la trazabilidad y consultar antecedentes. Khironexx lo ordena en un solo lugar.',
-      en:'Managing interns involves many stages, documents and people. With separate processes it is hard to keep traceability and look up history. Khironexx keeps it all in one place.'
-    },
-    role:{
-      es:'Como desarrollador en mi práctica profesional, mantuve la plataforma existente y le sumé funciones nuevas.',
-      en:'As a developer during my professional internship, I maintained the existing platform and added new features.'
-    },
-    did:{
-      es:[
-        'Botón de acceso a plantillas de seguimiento, para estandarizar la comunicación.',
-        'Bitácora de seguimiento con el historial de actividades de cada practicante.',
-        'Módulo de onboarding independiente para incorporar a nuevos practicantes, integrado al sistema.',
-        'Herramientas para facilitar el seguimiento y agilizar tareas administrativas.',
-        'Revisión de funciones, corrección de errores, atención de requerimientos y pruebas.'
-      ],
-      en:[
-        'A button that opens follow-up templates, to standardize communication.',
-        'A follow-up logbook with each intern\'s activity history.',
-        'A standalone onboarding module to bring in new interns, integrated with the system.',
-        'Tools that make follow-up easier and speed up admin tasks.',
-        'Feature reviews, bug fixes, handling internal requests and testing.'
-      ]
-    },
-    tech:[
-      {label:{es:'Tecnologías', en:'Technologies'}, items:['PHP','MariaDB / MySQL','HTML','CSS','JavaScript','MVC ligera','Git','GitHub','cPanel']}
     ]
   },
   {
@@ -594,93 +729,6 @@ const PROJECTS = [
       {label:{es:'Frontend', en:'Frontend'}, items:['Vue 3','TypeScript','Vite','Vue Router','Tailwind CSS','Vitest','Playwright']},
       {label:{es:'Backend', en:'Backend'}, items:['Python','FastAPI','SQLAlchemy','Alembic','Pydantic','Argon2','Server-Sent Events','Pytest']},
       {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','Git','GitHub']}
-    ]
-  },
-  {
-    id:'bunnyboard', color:'var(--lilac)', imgs:{prefix:'bunnyboard', count:2},
-    repo:'https://github.com/bunnybraixen/bunnyboard',
-    title:{es:'BunnyBoard', en:'BunnyBoard'},
-    tag:{es:'Proyecto personal', en:'Personal project'},
-    blurb:{
-      es:'Una pizarra compartida: eliges un nombre y un animal, y dibujas o escribes con los demás.',
-      en:'A shared whiteboard: pick a name and an animal, then draw or write with everyone else.'
-    },
-    summary:{
-      es:'Una pizarra web donde cualquiera puede entrar, dibujar y dejar mensajes. Para pasar solo hay que ponerse un nombre y elegir un animal, sin crear una cuenta.',
-      en:'A web whiteboard where anyone can come in, draw and leave messages. All you need is a name and an animal, with no account to create.'
-    },
-    problemLabel:{es:'La idea', en:'The idea'},
-    problem:{
-      es:'Tener un espacio simple para dibujar en grupo y saber quién hizo cada cosa: al pasar el mouse sobre un trazo o un texto, aparece su autor.',
-      en:'A simple place to draw as a group and know who made what: hover over any stroke or text and its author shows up.'
-    },
-    role:{
-      es:'Proyecto personal, con el mismo estilo de esta página.',
-      en:'A personal project, in the same style as this page.'
-    },
-    did:{
-      es:[
-        'Entrada con nombre y uno de 28 animales.',
-        'Lápiz, texto y goma, con seis colores y tres tamaños.',
-        'Al pasar el mouse sobre algo se ve de quién es; en el celular, al tocarlo.',
-        'Dibujos y cursores de los demás en tiempo real con Firebase.',
-        'Cada persona solo puede mover, editar o borrar lo suyo.'
-      ],
-      en:[
-        'Join with a name and one of 28 animals.',
-        'Pen, text and eraser, with six colors and three sizes.',
-        'Hover over anything to see whose it is; on a phone, tap it.',
-        'Everyone\'s drawings and cursors in real time with Firebase.',
-        'Each person can only move, edit or delete their own things.'
-      ]
-    },
-    tech:[
-      {label:{es:'Proyecto', en:'Project'}, items:['HTML','CSS','JavaScript','SVG','Firebase','Git','GitHub']}
-    ]
-  },
-  {
-    id:'bunnyjobs', color:'var(--lemon)', imgs:{prefix:'bunnyjobs', count:3},
-    repo:'https://github.com/bunnybraixen/BunnyJobs',
-    title:{es:'BunnyJobs', en:'BunnyJobs'},
-    tag:{es:'Proyecto personal · En proceso', en:'Personal project · In progress'},
-    blurb:{
-      es:'Un buscador de empleos tech que reúne ofertas en un solo formato para filtrarlas fácilmente.',
-      en:'A tech job finder that brings postings into a single format so they are easy to filter.'
-    },
-    summary:{
-      es:'Un agregador de empleos tech en Chile y remotos. Trae las ofertas desde la API pública de Get on Board, las guarda en un mismo formato y permite buscarlas y filtrarlas. Para postular, envía siempre al aviso original.',
-      en:'An aggregator of tech jobs in Chile and remote. It pulls postings from the Get on Board public API, stores them in a single format and lets you search and filter them. To apply, it always sends you to the original posting.'
-    },
-    problem:{
-      es:'Buscar trabajo junior implica revisar muchos avisos en sitios distintos, cada uno con su propio formato. La idea de BunnyJobs es juntarlos y filtrar por lo que importa: seniority, modalidad, tecnología y sueldo.',
-      en:'Looking for a junior job means going through many postings on different sites, each with its own format. The idea behind BunnyJobs is to bring them together and filter by what matters: seniority, work mode, technology and salary.'
-    },
-    role:{
-      es:'Proyecto personal en proceso, que también uso para aprender C# y .NET. La primera versión ya funciona con Get on Board; faltan la demo en línea y más fuentes de empleo.',
-      en:'A personal project in progress, which I also use to learn C# and .NET. The first version already works with Get on Board; the online demo and more job sources are next.'
-    },
-    did:{
-      es:[
-        'Sincroniza las ofertas cada 6 horas, sin duplicarlas, y retira las que ya no están publicadas.',
-        'Filtros por texto, seniority, modalidad, tecnología y sueldo mínimo, que quedan en la URL para compartir la búsqueda.',
-        'Si una fuente falla, se registra el error y las ofertas guardadas no se modifican.',
-        'Limpia el HTML de las descripciones para evitar XSS.',
-        'Español e inglés, modo claro y oscuro, y diseño adaptado al celular.',
-        'En camino: demo en línea y ofertas de Greenhouse, Lever y Ashby.'
-      ],
-      en:[
-        'Syncs postings every 6 hours without duplicates, and removes the ones no longer published.',
-        'Filters by text, seniority, work mode, technology and minimum salary, kept in the URL so a search can be shared.',
-        'If a source fails, the error is logged and the stored postings stay untouched.',
-        'Cleans the HTML in descriptions to prevent XSS.',
-        'Spanish and English, light and dark mode, and a phone-friendly design.',
-        'Coming next: an online demo and postings from Greenhouse, Lever and Ashby.'
-      ]
-    },
-    tech:[
-      {label:{es:'Frontend', en:'Frontend'}, items:['Vue 3','TypeScript','Vite','Vue Router','Vitest']},
-      {label:{es:'Backend', en:'Backend'}, items:['C#','.NET 10','ASP.NET Core','Worker Service','Entity Framework Core','xUnit','Testcontainers']},
-      {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','nginx','Git','GitHub Actions']}
     ]
   }
 ];
@@ -826,12 +874,13 @@ function renderInfo(){
     chips
   ];
   const live = p.live ? `<a class="btn main" href="${p.live}" target="_blank" rel="noopener">${LIVE_ICON}${ui('live')}</a>` : '';
+  const repo = p.repo ? `<a class="btn ${p.live?'':'main'}" href="${p.repo}" target="_blank" rel="noopener">${GH_ICON}${ui('repo')}</a>` : '';
   $('#info').innerHTML = `
     <div class="tabs" role="tablist">${tabs}</div>
     ${panels.map((h,i)=>`<div class="panel" role="tabpanel" id="pn${i}" aria-labelledby="tab${i}" ${i===tab?'':'hidden'}>${h}</div>`).join('')}
     <div class="actions">
       ${live}
-      <a class="btn ${p.live?'':'main'}" href="${p.repo}" target="_blank" rel="noopener">${GH_ICON}${ui('repo')}</a>
+      ${repo}
     </div>`;
   $('#info').style.setProperty('--c', p.color);
 }
