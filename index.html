@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BunnyBraixen</title>
-<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Khironexx, BunnyYTList, BunnyJobs, BunnyBoard, Chiledle y FOShopping.">
+<meta name="description" content="Portafolio de BunnyBraixen: BunnyHub, CoreStream, Khironexx, BunnyYTList, BunnyJobs, FOShopping, Chiledle y BunnyBoard.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -604,45 +604,49 @@ const PROJECTS = [
     ]
   },
   {
-    id:'bunnyboard', color:'var(--lilac)', imgs:{prefix:'bunnyboard', count:2},
-    repo:'https://github.com/bunnybraixen/bunnyboard',
-    title:{es:'BunnyBoard', en:'BunnyBoard'},
+    id:'foshopping', color:'var(--mint)', imgs:{prefix:'foshopping', count:3},
+    repo:'https://github.com/bunnybraixen/foshopping',
+    title:{es:'FOShopping', en:'FOShopping'},
     tag:{es:'Proyecto personal', en:'Personal project'},
     blurb:{
-      es:'Una pizarra compartida: eliges un nombre y un animal, y dibujas o escribes con los demás.',
-      en:'A shared whiteboard: pick a name and an animal, then draw or write with everyone else.'
+      es:'Una lista de compras compartida para la casa, que se usa desde el celular dentro del wifi del hogar.',
+      en:'A shared shopping list for the house, used from your phone on the home wifi.'
     },
     summary:{
-      es:'Una pizarra web donde cualquiera puede entrar, dibujar y dejar mensajes. Para pasar solo hay que ponerse un nombre y elegir un animal, sin crear una cuenta.',
-      en:'A web whiteboard where anyone can come in, draw and leave messages. All you need is a name and an animal, with no account to create.'
+      es:'Una web para la familia: cada uno pide lo que falta desde su celular, con foto si quiere, y la lista se actualiza al instante en todos los teléfonos. Corre en un servidor de la casa y solo se abre dentro del wifi del hogar.',
+      en:'A web app for the family: everyone adds what\'s missing from their phone, with a photo if they like, and the list updates instantly on every phone. It runs on a home server and only opens on the home wifi.'
     },
     problemLabel:{es:'La idea', en:'The idea'},
     problem:{
-      es:'Tener un espacio simple para dibujar en grupo y saber quién hizo cada cosa: al pasar el mouse sobre un trazo o un texto, aparece su autor.',
-      en:'A simple place to draw as a group and know who made what: hover over any stroke or text and its author shows up.'
+      es:'Que toda la casa tenga una sola lista de compras, sepa quién pidió cada cosa y guarde lo que ya se compró, sin depender de servicios externos.',
+      en:'One shopping list for the whole house that shows who asked for each item and keeps what was already bought, without relying on outside services.'
     },
     role:{
-      es:'Proyecto personal, con el mismo estilo de esta página.',
-      en:'A personal project, in the same style as this page.'
+      es:'Proyecto personal en desarrollo: la instalación, la familia, la lista con fotos, el historial y los cambios instantáneos ya están listos; faltan las copias de seguridad.',
+      en:'A personal project in progress: setup, family accounts, the list with photos, history and instant updates are done; backups are next.'
     },
     did:{
       es:[
-        'Entrada con nombre y uno de 28 animales.',
-        'Lápiz, texto y goma, con seis colores y tres tamaños.',
-        'Al pasar el mouse sobre algo se ve de quién es; en el celular, al tocarlo.',
-        'Dibujos y cursores de los demás en tiempo real con Firebase.',
-        'Cada persona solo puede mover, editar o borrar lo suyo.'
+        'Asistente inicial para crear la familia y su administrador; cada integrante entra con su nombre y su contraseña.',
+        'Permisos por rol: cualquiera pide y edita pendientes; el administrador marca lo comprado y gestiona a la familia.',
+        'Lista por categorías, con fotos que el celular achica antes de subir y el servidor limpia de ubicación.',
+        'Cambios al instante en todos los celulares con Server-Sent Events.',
+        'Historial de compras por día, con búsqueda y botón para volver a pedir.',
+        'Se instala con Docker Compose y solo escucha en la red de la casa.'
       ],
       en:[
-        'Join with a name and one of 28 animals.',
-        'Pen, text and eraser, with six colors and three sizes.',
-        'Hover over anything to see whose it is; on a phone, tap it.',
-        'Everyone\'s drawings and cursors in real time with Firebase.',
-        'Each person can only move, edit or delete their own things.'
+        'A first-run wizard sets up the family and its admin; each member signs in with their name and password.',
+        'Role-based permissions: anyone can add and edit items; the admin marks them bought and manages the family.',
+        'A list by category, with photos the phone shrinks before upload and the server strips of location data.',
+        'Instant updates on every phone with Server-Sent Events.',
+        'Purchase history by day, with search and a button to order again.',
+        'Installs with Docker Compose and only listens on the home network.'
       ]
     },
     tech:[
-      {label:{es:'Proyecto', en:'Project'}, items:['HTML','CSS','JavaScript','SVG','Firebase','Git','GitHub']}
+      {label:{es:'Frontend', en:'Frontend'}, items:['Vue 3','TypeScript','Vite','Vue Router','Tailwind CSS','Vitest','Playwright']},
+      {label:{es:'Backend', en:'Backend'}, items:['Python','FastAPI','SQLAlchemy','Alembic','Pydantic','Argon2','Server-Sent Events','Pytest']},
+      {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','Git','GitHub']}
     ]
   },
   {
@@ -689,49 +693,45 @@ const PROJECTS = [
     ]
   },
   {
-    id:'foshopping', color:'var(--mint)', imgs:{prefix:'foshopping', count:3},
-    repo:'https://github.com/bunnybraixen/foshopping',
-    title:{es:'FOShopping', en:'FOShopping'},
+    id:'bunnyboard', color:'var(--lilac)', imgs:{prefix:'bunnyboard', count:2},
+    repo:'https://github.com/bunnybraixen/bunnyboard',
+    title:{es:'BunnyBoard', en:'BunnyBoard'},
     tag:{es:'Proyecto personal', en:'Personal project'},
     blurb:{
-      es:'Una lista de compras compartida para la casa, que se usa desde el celular dentro del wifi del hogar.',
-      en:'A shared shopping list for the house, used from your phone on the home wifi.'
+      es:'Una pizarra compartida: eliges un nombre y un animal, y dibujas o escribes con los demás.',
+      en:'A shared whiteboard: pick a name and an animal, then draw or write with everyone else.'
     },
     summary:{
-      es:'Una web para la familia: cada uno pide lo que falta desde su celular, con foto si quiere, y la lista se actualiza al instante en todos los teléfonos. Corre en un servidor de la casa y solo se abre dentro del wifi del hogar.',
-      en:'A web app for the family: everyone adds what\'s missing from their phone, with a photo if they like, and the list updates instantly on every phone. It runs on a home server and only opens on the home wifi.'
+      es:'Una pizarra web donde cualquiera puede entrar, dibujar y dejar mensajes. Para pasar solo hay que ponerse un nombre y elegir un animal, sin crear una cuenta.',
+      en:'A web whiteboard where anyone can come in, draw and leave messages. All you need is a name and an animal, with no account to create.'
     },
     problemLabel:{es:'La idea', en:'The idea'},
     problem:{
-      es:'Que toda la casa tenga una sola lista de compras, sepa quién pidió cada cosa y guarde lo que ya se compró, sin depender de servicios externos.',
-      en:'One shopping list for the whole house that shows who asked for each item and keeps what was already bought, without relying on outside services.'
+      es:'Tener un espacio simple para dibujar en grupo y saber quién hizo cada cosa: al pasar el mouse sobre un trazo o un texto, aparece su autor.',
+      en:'A simple place to draw as a group and know who made what: hover over any stroke or text and its author shows up.'
     },
     role:{
-      es:'Proyecto personal en desarrollo: la instalación, la familia, la lista con fotos, el historial y los cambios instantáneos ya están listos; faltan las copias de seguridad.',
-      en:'A personal project in progress: setup, family accounts, the list with photos, history and instant updates are done; backups are next.'
+      es:'Proyecto personal, con el mismo estilo de esta página.',
+      en:'A personal project, in the same style as this page.'
     },
     did:{
       es:[
-        'Asistente inicial para crear la familia y su administrador; cada integrante entra con su nombre y su contraseña.',
-        'Permisos por rol: cualquiera pide y edita pendientes; el administrador marca lo comprado y gestiona a la familia.',
-        'Lista por categorías, con fotos que el celular achica antes de subir y el servidor limpia de ubicación.',
-        'Cambios al instante en todos los celulares con Server-Sent Events.',
-        'Historial de compras por día, con búsqueda y botón para volver a pedir.',
-        'Se instala con Docker Compose y solo escucha en la red de la casa.'
+        'Entrada con nombre y uno de 28 animales.',
+        'Lápiz, texto y goma, con seis colores y tres tamaños.',
+        'Al pasar el mouse sobre algo se ve de quién es; en el celular, al tocarlo.',
+        'Dibujos y cursores de los demás en tiempo real con Firebase.',
+        'Cada persona solo puede mover, editar o borrar lo suyo.'
       ],
       en:[
-        'A first-run wizard sets up the family and its admin; each member signs in with their name and password.',
-        'Role-based permissions: anyone can add and edit items; the admin marks them bought and manages the family.',
-        'A list by category, with photos the phone shrinks before upload and the server strips of location data.',
-        'Instant updates on every phone with Server-Sent Events.',
-        'Purchase history by day, with search and a button to order again.',
-        'Installs with Docker Compose and only listens on the home network.'
+        'Join with a name and one of 28 animals.',
+        'Pen, text and eraser, with six colors and three sizes.',
+        'Hover over anything to see whose it is; on a phone, tap it.',
+        'Everyone\'s drawings and cursors in real time with Firebase.',
+        'Each person can only move, edit or delete their own things.'
       ]
     },
     tech:[
-      {label:{es:'Frontend', en:'Frontend'}, items:['Vue 3','TypeScript','Vite','Vue Router','Tailwind CSS','Vitest','Playwright']},
-      {label:{es:'Backend', en:'Backend'}, items:['Python','FastAPI','SQLAlchemy','Alembic','Pydantic','Argon2','Server-Sent Events','Pytest']},
-      {label:{es:'Datos e infraestructura', en:'Data & infrastructure'}, items:['PostgreSQL','Docker','Docker Compose','Git','GitHub']}
+      {label:{es:'Proyecto', en:'Project'}, items:['HTML','CSS','JavaScript','SVG','Firebase','Git','GitHub']}
     ]
   }
 ];
